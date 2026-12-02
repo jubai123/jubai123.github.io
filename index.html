@@ -93,7 +93,7 @@
         <a class="index-row" href="#p-rag" data-jump="p-rag">
           <span class="i">02</span>
           <span class="n">Enterprise-RAG-System</span>
-          <span class="m">6 层</span>
+          <span class="m">5 层否决</span>
         </a>
         <a class="index-row" href="#p-ec" data-jump="p-ec">
           <span class="i">03</span>
@@ -125,7 +125,7 @@
       <header class="section-head">
         <h2 data-reveal>作品</h2>
         <p class="lead" data-reveal style="--d:.05s">
-          按体量排序。每个仓库都写了怎么跑、怎么评，以及哪些结论被数据推翻过。
+          按体量排序。每个仓库都写了怎么跑、怎么评；有实验对比的项目，也记下了哪些结论没走通。
         </p>
         <p class="note" data-reveal style="--d:.1s">
           下列 5 个均为 GitHub 公开仓库，私有仓库不在此展示。
@@ -188,7 +188,7 @@
               <span class="p-sub">混合检索加 Cross Encoder 重排，用可复现的评测决定默认配置</span>
             </span>
             <span class="p-meta">Python · Qdrant</span>
-            <span class="p-metric"><b>6</b>层否决</span>
+            <span class="p-metric"><b>5</b>层否决</span>
             <span class="p-toggle" aria-hidden="true"></span>
           </button>
           <div class="project-body" id="body-rag" role="region" aria-label="Enterprise RAG System 详情">
@@ -208,7 +208,7 @@
                   <h4>结果</h4>
                   <ul class="results">
                     <li>开发集从 <b>66.0</b> 提升到 <b>71.0</b>，但 McNemar 检验 p≈0.30，差异不显著，因此没有设为默认。</li>
-                    <li><b>6</b> 个索引层实验以 tag 归档，<b>5</b> 个被否决的结论连同分数保留在仓库。</li>
+                    <li><b>6</b> 个索引层实验，<b>5</b> 个被否决；否决层以 tag 保存，分数与否决理由一并留在仓库。</li>
                     <li>运行清单记录 commit、配置哈希、Prompt 哈希与模型签名，45 题冻结集用于回归。</li>
                   </ul>
                 </div>
@@ -413,7 +413,7 @@
         <div class="method-row" data-reveal>
           <div class="m-key">评测</div>
           <p class="m-desc">冻结集回归，A/B 对照，显著性判断后才改默认值，运行清单记录到模型与数据签名。</p>
-          <div class="m-src">全部仓库</div>
+          <div class="m-src">Enterprise RAG</div>
         </div>
       </div>
     </div>
@@ -428,18 +428,15 @@
         </p>
       </header>
 
-      <p class="statement" data-reveal>
-        71.0 比 66.0 高 5 分，但 McNemar 检验 p≈<span class="accent">0.30</span>，差异落在噪声里，所以它没有成为默认配置。
-      </p>
-
       <div class="table-scroll" data-reveal>
         <table class="layers">
-          <caption class="sr-only">Enterprise RAG 六个索引层实验的结论</caption>
+          <caption class="sr-only">Enterprise RAG 六个索引层实验与同链基线的结论</caption>
           <thead>
             <tr>
               <th scope="col">索引层</th>
               <th scope="col">切块 / 向量</th>
               <th scope="col" class="num">开发集分数</th>
+              <th scope="col">管线</th>
               <th scope="col">结论</th>
             </tr>
           </thead>
@@ -448,40 +445,64 @@
               <td>old 语料层</td>
               <td>旧切块 / Qwen3-0.6B</td>
               <td class="num">59.0 → 62.0 → 63.0</td>
+              <td class="pipe">full</td>
               <td><span class="tag tag--in">采纳</span></td>
             </tr>
             <tr>
               <td>v2 结构恢复切块</td>
               <td>结构恢复 / Qwen3-0.6B</td>
               <td class="num">56.0</td>
+              <td class="pipe">full</td>
               <td><span class="tag">否决</span></td>
             </tr>
             <tr>
               <td>v3 叶粒度切块</td>
               <td>叶粒度 / Qwen3-0.6B</td>
               <td class="num">55.0</td>
+              <td class="pipe">full</td>
               <td><span class="tag">否决</span></td>
             </tr>
             <tr>
               <td>v3 + 8B 向量</td>
-              <td>叶粒度 / Qwen3-8B</td>
+              <td>叶粒度 / Qwen3-8B (4096)</td>
               <td class="num">58.0</td>
+              <td class="pipe">full</td>
               <td><span class="tag">否决</span></td>
             </tr>
             <tr>
               <td>old 切块 + bge-m3</td>
               <td>旧切块 / bge-m3</td>
               <td class="num">58.0</td>
+              <td class="pipe">full</td>
               <td><span class="tag">否决</span></td>
             </tr>
             <tr>
               <td>v3ov 叶粒度 + 邻接窗</td>
-              <td>叶粒度 + 邻接窗 / Qwen3-8B</td>
+              <td>叶粒度 + 邻接窗 / Qwen3-8B (4096)</td>
               <td class="num">65.0</td>
+              <td class="pipe">minimal</td>
               <td><span class="tag">否决</span></td>
+            </tr>
+            <tr class="is-ref">
+              <td>同链基线</td>
+              <td>old 索引 / Qwen3-0.6B</td>
+              <td class="num">66.0</td>
+              <td class="pipe">minimal</td>
+              <td><span class="tag">对照</span></td>
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <p class="table-note" data-reveal>
+        v3ov 是唯一在现行 minimal 管线上测的层。它比同链基线低 1.0，差值落在生成非确定性噪声带内，所以否决。前五层的分数来自已移除的 full 管线，不能与当前默认配置直接比较。
+      </p>
+
+      <div class="case-aside" data-reveal>
+        <p class="case-aside-label">另一条线 / chunkce</p>
+        <p class="statement">
+          71.0 比 66.0 高 5 分，但 McNemar 检验 p≈<span class="accent">0.30</span>，差异落在噪声里，所以它同样没有成为默认配置。
+        </p>
       </div>
 
       <div class="case-notes">
@@ -506,7 +527,7 @@
             我是白敬俊，做 AI 应用工程。这段时间的精力主要花在一件事上：把模型能力变成能交付的系统。检索怎么召回，Agent 怎么受控，推理成本怎么降，结论怎么验证。
           </p>
           <p data-reveal style="--d:.1s">
-            所以这些仓库里既有能跑通的链路，也有被数据推翻的方案。评测数字、失败原因和复现方式都写在仓库里，没有藏起来的部分。
+            所以这些仓库里既有能跑通的链路，也有被数据推翻的方案。重点项目的评测数字、失败原因和复现方式都写在仓库里，没有藏起来的部分。
           </p>
           <p class="about-sign" data-reveal style="--d:.15s">白敬俊 / Jingjun Bai</p>
         </div>
