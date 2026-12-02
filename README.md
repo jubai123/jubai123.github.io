@@ -51,7 +51,7 @@ gh api repos/jubai123/<repo> --jq '{language, pushed_at, topics}'
 
 页面里以下几处是我按公开信息推断的，发布前请核对：
 
-1. **邮箱**：`baijingjun@stu.xjtu.edu.cn` 来自 GitHub 公开资料。不想公开就替换 `index.html` 里的 `mailto:` 和关于区的邮箱。
+1. **邮箱**：`3598531399@qq.com`。不想公开就替换 `index.html` 里的 `mailto:` 和关于区的邮箱。
 2. **身份**：页面没有写学校、专业和年级，避免推断错误。想加就在「关于」段落里补一句。
 3. **头衔**：现在写的是「AI 应用工程」。如果求职方向变了，改 hero 的 eyebrow 和 `<title>`。
 4. **域名**：`<link rel="canonical">` 与 JSON-LD 里写的是 `https://jubai123.github.io/`，换成实际域名。
