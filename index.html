@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>白敬俊 · AI 应用工程作品集</title>
-<meta name="description" content="白敬俊的 AI 应用工程作品集：5 个 GitHub 公开仓库，覆盖检索引擎、Agent 编排、模型微调与量化、推理服务化，全部附带评测数据与复现路径。">
+<meta name="description" content="白敬俊的 AI 应用工程作品集：5 个 GitHub 公开仓库，覆盖检索增强、Agent 运行时、模型微调与推理服务，也覆盖状态机、权限、幂等与可观测性。">
 <meta name="author" content="白敬俊">
 <meta name="theme-color" content="#0B0B0D">
 <link rel="canonical" href="https://jubai123.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="白敬俊 · AI 应用工程作品集">
-<meta property="og:description" content="5 个公开仓库：检索增强、Agent 编排、模型微调与量化、推理服务化。全部带评测数据与复现路径。">
+<meta property="og:description" content="5 个公开仓库：检索增强、Agent 运行时、模型微调与推理服务；也写状态机、权限、幂等和可观测性这些服务端工程。">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0B0D'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23F0522B' stroke-width='2'/%3E%3Ctext x='32' y='40' font-family='monospace' font-size='22' font-weight='600' fill='%23F2EEE6' text-anchor='middle'%3EJB%3C/text%3E%3C/svg%3E">
@@ -65,14 +65,14 @@
       <div class="hero-copy">
         <p class="eyebrow" data-reveal>
           <span class="eyebrow-mark" aria-hidden="true"></span>
-          AI 应用工程 / 检索 · Agent · 推理部署
+          AI 应用工程 / 服务端 · Agent 运行时 · 检索
         </p>
         <h1 data-reveal style="--d:.06s">
           把大模型做成<br>
-          能评测、<span class="accent">能上线</span>的系统
+          能上线、<span class="accent">能恢复</span>的系统
         </h1>
         <p class="hero-sub" data-reveal style="--d:.12s">
-          5 个公开仓库，全部围绕检索增强、Agent 编排与推理服务，每个都带可核对的数字与复现路径。
+          5 个公开仓库。模型侧写检索、微调和评测；服务侧写状态机、权限、幂等和可观测性。
         </p>
         <div class="hero-actions" data-reveal style="--d:.18s">
           <a class="btn btn--primary" href="#work">查看作品 <span aria-hidden="true">→</span></a>
@@ -88,7 +88,7 @@
         <a class="index-row" href="#p-erp" data-jump="p-erp">
           <span class="i">01</span>
           <span class="n">erp-agent-copilot</span>
-          <span class="m">246</span>
+          <span class="m">2100+ 测试</span>
         </a>
         <a class="index-row" href="#p-rag" data-jump="p-rag">
           <span class="i">02</span>
@@ -140,8 +140,8 @@
               <span class="p-title">ERP Agent Copilot</span>
               <span class="p-sub">把自然语言 ERP 需求编译成可审批、可恢复的跨系统工具调用 DAG</span>
             </span>
-            <span class="p-meta">Python · LangGraph</span>
-            <span class="p-metric"><b>246</b>提交</span>
+            <span class="p-meta">Python · FastAPI</span>
+            <span class="p-metric"><b>2100+</b>测试</span>
             <span class="p-toggle" aria-hidden="true"></span>
           </button>
           <div class="project-body" id="body-erp" role="region" aria-label="ERP Agent Copilot 详情">
@@ -154,13 +154,14 @@
                   <ul>
                     <li>LangGraph 强类型状态机串联 plan → validate → policy → executor → verify，每个 Run 绑定数据库检查点，中断后可从断点恢复。</li>
                     <li>五层防护：权限策略、工具白名单、审批门、审计日志、安全守卫评测集。</li>
+                    <li>写操作先落幂等意图，数据库唯一约束挡住重复扣减；重试只对可证明未执行的操作。</li>
                     <li>MCP Gateway 暴露外部系统能力，四个应用进程加 Postgres、Redis、Prometheus、Grafana 由一份 compose 编排。</li>
                   </ul>
                 </div>
                 <div class="p-block">
                   <h4>结果</h4>
                   <ul class="results">
-                    <li><b>1562</b> 个测试通过，mypy 检查 <b>103</b> 个文件无报错</li>
+                    <li><b>2100+</b> 个测试通过，行覆盖率 <b>96.14%</b>，mypy 检查 <b>103</b> 个文件无报错</li>
                     <li><b>175</b> 条五分类评测，另有 25 条安全守卫与 42 条检索消融</li>
                     <li><b>8</b> 个服务一键启动，<b>246</b> 次提交</li>
                   </ul>
@@ -380,11 +381,26 @@
       <header class="section-head">
         <h2 data-reveal>方法</h2>
         <p class="lead" data-reveal style="--d:.05s">
-          同一个问题在五个仓库里反复出现：怎么让模型输出可信、可查、可回退。下面是我现在的默认做法。
+          模型侧要可评测，服务侧要可恢复、可观测。
         </p>
       </header>
 
       <div class="methods">
+        <div class="method-row" data-reveal>
+          <div class="m-key">契约</div>
+          <p class="m-desc">FastAPI + Pydantic v2，请求、响应和错误模型先定，OpenAPI 自动生成；用户、租户、Scope 从认证上下文取，不信客户端。</p>
+          <div class="m-src">ERP Copilot</div>
+        </div>
+        <div class="method-row" data-reveal>
+          <div class="m-key">状态</div>
+          <p class="m-desc">Run 由强类型状态机推进，每个节点后写检查点并立即提交；崩溃后从最新检查点恢复，已完成的步骤不重跑。</p>
+          <div class="m-src">ERP Copilot</div>
+        </div>
+        <div class="method-row" data-reveal>
+          <div class="m-key">权限</div>
+          <p class="m-desc">RBAC Scope、工具白名单、审批门、审计日志；写操作要审批令牌和幂等键，Plan 一改就重新审批。</p>
+          <div class="m-src">ERP Copilot</div>
+        </div>
         <div class="method-row" data-reveal>
           <div class="m-key">检索</div>
           <p class="m-desc">Dense 与 BM25 双通道召回，RRF 融合，Cross Encoder 重排，父块展开控制喂给模型的上下文宽度。</p>
@@ -396,24 +412,19 @@
           <div class="m-src">Enterprise RAG</div>
         </div>
         <div class="method-row" data-reveal>
-          <div class="m-key">编排</div>
-          <p class="m-desc">LangGraph 强类型状态机，节点职责单一，人工审批门与检查点恢复写在架构里，不做事后补丁。</p>
-          <div class="m-src">ERP Copilot · DeepResearch</div>
-        </div>
-        <div class="method-row" data-reveal>
           <div class="m-key">模型</div>
           <p class="m-desc">LoRA 领域微调、权重合并、AWQ 4-bit 量化，质量和显存两个维度都留对比数据。</p>
           <div class="m-src">电商客服</div>
         </div>
         <div class="method-row" data-reveal>
-          <div class="m-key">服务</div>
-          <p class="m-desc">vLLM 推理、SSE 流式、Redis 会话、滑动窗口限流与 Prometheus 指标，按生产环境配。</p>
-          <div class="m-src">电商客服</div>
+          <div class="m-key">观测</div>
+          <p class="m-desc">OpenTelemetry 节点级 span，Prometheus 12 族指标，Grafana 看板；/metrics 直接可抓。</p>
+          <div class="m-src">ERP Copilot</div>
         </div>
         <div class="method-row" data-reveal>
-          <div class="m-key">评测</div>
-          <p class="m-desc">冻结集回归，A/B 对照，显著性判断后才改默认值，运行清单记录到模型与数据签名。</p>
-          <div class="m-src">Enterprise RAG</div>
+          <div class="m-key">质量</div>
+          <p class="m-desc">2100+ 测试、mypy 103 文件、25 条安全守卫、3/3 故障注入；CI 里跑 lint、类型和测试。</p>
+          <div class="m-src">ERP Copilot</div>
         </div>
       </div>
     </div>
@@ -422,99 +433,116 @@
   <section class="section" id="case">
     <div class="wrap">
       <header class="section-head">
-        <h2 data-reveal>被否决的结论，也是交付物</h2>
+        <h2 data-reveal>会改业务数据的 Agent，先得是个靠谱的后端</h2>
         <p class="lead" data-reveal style="--d:.05s">
-          在 Enterprise RAG 里，六个索引层实验只有一个留在主线，其余五个以 tag 保存，连同分数和否决理由。
+          ERP Agent Copilot 把自然语言需求编译成工具调用 DAG。执行、审批与恢复，交给状态机、权限门和检查点。
         </p>
       </header>
 
-      <div class="table-scroll" data-reveal>
-        <table class="layers">
-          <caption class="sr-only">Enterprise RAG 六个索引层实验与同链基线的结论</caption>
+      <p class="statement" data-reveal>
+        模型决定它能做什么，<span class="accent">工程</span>决定它能不能被信任。
+      </p>
+
+      <div class="topology" data-reveal>
+        <div class="topo-head">
+          <span>运行拓扑 / 8 个服务</span>
+          <span>docker compose</span>
+        </div>
+        <table class="topo-table">
+          <caption class="sr-only">ERP Agent Copilot 的应用进程、基础设施与端口</caption>
           <thead>
             <tr>
-              <th scope="col">索引层</th>
-              <th scope="col">切块 / 向量</th>
-              <th scope="col" class="num">开发集分数</th>
-              <th scope="col">管线</th>
-              <th scope="col">结论</th>
+              <th scope="col">进程 / 服务</th>
+              <th scope="col">端口</th>
+              <th scope="col">职责</th>
             </tr>
           </thead>
           <tbody>
+            <tr class="is-group"><th scope="colgroup" colspan="3">应用进程</th></tr>
             <tr>
-              <td>old 语料层</td>
-              <td>旧切块 / Qwen3-0.6B</td>
-              <td class="num">59.0 → 62.0 → 63.0</td>
-              <td class="pipe">full</td>
-              <td><span class="tag tag--in">采纳</span></td>
+              <td>API</td>
+              <td>8000</td>
+              <td>鉴权、校验、提交 Run、审批与 SSE</td>
             </tr>
             <tr>
-              <td>v2 结构恢复切块</td>
-              <td>结构恢复 / Qwen3-0.6B</td>
-              <td class="num">56.0</td>
-              <td class="pipe">full</td>
-              <td><span class="tag">否决</span></td>
+              <td>Agent Worker</td>
+              <td class="no-port">无</td>
+              <td>Celery 消费 Run，驱动 LangGraph 状态机</td>
             </tr>
             <tr>
-              <td>v3 叶粒度切块</td>
-              <td>叶粒度 / Qwen3-0.6B</td>
-              <td class="num">55.0</td>
-              <td class="pipe">full</td>
-              <td><span class="tag">否决</span></td>
+              <td>MCP Gateway</td>
+              <td>8002</td>
+              <td>持久 MCP 连接与工具清单</td>
             </tr>
             <tr>
-              <td>v3 + 8B 向量</td>
-              <td>叶粒度 / Qwen3-8B (4096)</td>
-              <td class="num">58.0</td>
-              <td class="pipe">full</td>
-              <td><span class="tag">否决</span></td>
+              <td>ERP Simulator</td>
+              <td>8001</td>
+              <td>确定性的商品、库存、订单与场景</td>
+            </tr>
+            <tr class="is-group"><th scope="colgroup" colspan="3">基础设施与监控</th></tr>
+            <tr>
+              <td>PostgreSQL + pgvector</td>
+              <td>5432</td>
+              <td>事务数据、Run 状态、向量检索</td>
             </tr>
             <tr>
-              <td>old 切块 + bge-m3</td>
-              <td>旧切块 / bge-m3</td>
-              <td class="num">58.0</td>
-              <td class="pipe">full</td>
-              <td><span class="tag">否决</span></td>
+              <td>Redis</td>
+              <td>6379</td>
+              <td>Celery 队列</td>
             </tr>
             <tr>
-              <td>v3ov 叶粒度 + 邻接窗</td>
-              <td>叶粒度 + 邻接窗 / Qwen3-8B (4096)</td>
-              <td class="num">65.0</td>
-              <td class="pipe">minimal</td>
-              <td><span class="tag">否决</span></td>
+              <td>Prometheus</td>
+              <td>9090</td>
+              <td>指标采集</td>
             </tr>
-            <tr class="is-ref">
-              <td>同链基线</td>
-              <td>old 索引 / Qwen3-0.6B</td>
-              <td class="num">66.0</td>
-              <td class="pipe">minimal</td>
-              <td><span class="tag">对照</span></td>
+            <tr>
+              <td>Grafana</td>
+              <td>3000</td>
+              <td>看板</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p class="table-note" data-reveal>
-        v3ov 是唯一在现行 minimal 管线上测的层。它比同链基线低 1.0，差值落在生成非确定性噪声带内，所以否决。前五层的分数来自已移除的 full 管线，不能与当前默认配置直接比较。
-      </p>
+      <div class="invariants">
+        <div data-reveal>
+          <span class="inv-id">01 / 不越权</span>
+          <h3>没有审批令牌，写操作不执行</h3>
+          <p>RBAC Scope、工具白名单、审批门、审计日志都在链路里；审批只对指定计划版本和参数哈希有效，Plan 一改就要重新审批。</p>
+        </div>
+        <div data-reveal style="--d:.06s">
+          <span class="inv-id">02 / 不重复</span>
+          <h3>同一个写操作只生效一次</h3>
+          <p>每个写 Step 先落幂等意图，数据库唯一约束挡住并发；恢复时先查已有记录，不盲目重试。</p>
+        </div>
+        <div data-reveal style="--d:.12s">
+          <span class="inv-id">03 / 不丢状态</span>
+          <h3>崩了从断点继续</h3>
+          <p>每个节点后把完整 AgentState 写入检查点并立即提交；Worker 崩溃后从最新检查点恢复，已完成的步骤永不重跑。</p>
+        </div>
+      </div>
 
-      <div class="case-aside" data-reveal>
-        <p class="case-aside-label">另一条线 / chunkce</p>
-        <p class="statement">
-          71.0 比 66.0 高 5 分，但 McNemar 检验 p≈<span class="accent">0.30</span>，差异落在噪声里，所以它同样没有成为默认配置。
-        </p>
+      <div class="stat-strip" data-reveal>
+        <div class="stat"><b>2100+</b><span>单元测试</span></div>
+        <div class="stat"><b>96.14%</b><span>行覆盖率</span></div>
+        <div class="stat"><b>100%</b><span>拦截 20/20</span></div>
+        <div class="stat"><b>3/3</b><span>故障注入</span></div>
+        <div class="stat"><b>1385 / 0</b><span>压测请求 / 失败</span></div>
+        <div class="stat"><b>P95 44ms</b><span>提交接口</span></div>
       </div>
 
       <div class="case-notes">
         <div data-reveal>
-          <h3>为什么留着</h3>
-          <p>被否决的层会显式钉死检索预算，避免主配置改默认值后历史分数再也复现不出来。结论本身比代码活得更久。</p>
+          <h3>怎么证明</h3>
+          <p>50 并发 / 60 秒压提交接口：1385 次请求 0 失败，P50 20ms、P95 44ms、P99 57ms。单进程 uvicorn、同机 Postgres 与 Redis，没有把 LLM 调用混进来。故障注入覆盖崩溃恢复、504 重试和订单幂等，负例会让 harness 失败。</p>
         </div>
         <div data-reveal style="--d:.06s">
-          <h3>怎么验证</h3>
-          <p>每次评测写入结果摘要与运行清单，记录 commit、配置哈希、Prompt 哈希、模型 tree hash，任何人可以按清单重跑。</p>
+          <h3>边界在哪</h3>
+          <p>SSRF 守卫与连接解析之间还有 TOCTOU 间隙；注入检测只覆盖经典三族；groundedness 用词法代理而非语义裁决。这些写在威胁模型里，是当前版本的明账。</p>
         </div>
       </div>
+
+      <a class="repo-link case-link" href="https://github.com/jubai123/erp-agent-copilot/tree/main/docs" target="_blank" rel="noopener noreferrer">架构、威胁模型与基准报告在 docs/ <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -524,15 +552,15 @@
         <div class="about-copy">
           <h2 data-reveal>关于</h2>
           <p data-reveal style="--d:.05s">
-            我是白敬俊，做 AI 应用工程。这段时间的精力主要花在一件事上：把模型能力变成能交付的系统。检索怎么召回，Agent 怎么受控，推理成本怎么降，结论怎么验证。
+            我是白敬俊，做 AI 应用工程，偏服务端。这段时间的精力主要花在一件事上：把模型能力变成能交付的系统。检索怎么召回，Agent 怎么受控，服务怎么拆，状态怎么恢复。
           </p>
           <p data-reveal style="--d:.1s">
-            所以这些仓库里既有能跑通的链路，也有被数据推翻的方案。重点项目的评测数字、失败原因和复现方式都写在仓库里，没有藏起来的部分。
+            所以这些仓库里既有能跑通的链路，也有被数据推翻的方案。接口、状态、权限、观测这些不太上镜的部分，我也愿意花时间。评测数字、失败原因和复现方式都写在仓库里。
           </p>
           <p class="about-sign" data-reveal style="--d:.15s">白敬俊 / Jingjun Bai</p>
         </div>
         <dl class="facts" data-reveal style="--d:.08s">
-          <div><dt>方向</dt><dd>检索增强 · Agent 编排 · 推理部署</dd></div>
+          <div><dt>方向</dt><dd>检索增强 · Agent 运行时 · 服务端工程</dd></div>
           <div><dt>公开仓库</dt><dd><a class="link" href="https://github.com/jubai123?tab=repositories" target="_blank" rel="noopener noreferrer">5 个，全部开源</a></dd></div>
           <div><dt>邮箱</dt><dd><a class="link" href="mailto:baijingjun@stu.xjtu.edu.cn">baijingjun@stu.xjtu.edu.cn</a></dd></div>
           <div><dt>所在地</dt><dd>中国</dd></div>
@@ -546,7 +574,7 @@
     <div class="wrap">
       <h2 data-reveal>有岗位或项目想聊</h2>
       <p class="contact-lead" data-reveal style="--d:.05s">
-        在找做 RAG、Agent 或推理服务的工程师，或者只是想聊聊评测方法，都欢迎来信。
+        在找做 Agent 运行时、RAG 或推理服务的工程师，或者只是想聊聊系统设计，都欢迎来信。
       </p>
       <a class="mail" href="mailto:baijingjun@stu.xjtu.edu.cn" data-reveal style="--d:.1s">
         baijingjun@stu.xjtu.edu.cn
@@ -561,7 +589,7 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p>本页只展示 GitHub 公开仓库。数据取自 GitHub API，更新于 2026 年 11 月 25 日。</p>
+    <p>本站只展示 GitHub 公开仓库。数据取自 GitHub API 与各仓库交付文档，更新于 2026 年 12 月 2 日。</p>
     <p>© <span id="year">2026</span> 白敬俊 · 静态站点，无追踪</p>
   </div>
 </footer>

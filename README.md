@@ -35,7 +35,7 @@ python -m http.server 8080
 
 ## 内容来源
 
-- 5 个公开仓库的定位、架构、数字与结论，取自各仓库 README，抓取时间为 2026-11-25。
+- 5 个公开仓库的定位、架构、数字与结论，取自各仓库 README 与 `docs/`（`benchmark.md`、`13-final-delivery-summary.md`），更新于 2026-12-02。
 - 语言占比（Python 96.9%）与代码体量（约 3.0 MB）来自 GitHub Languages API 的字节统计。
 - 提交数 252 为 5 个公开仓库的提交总和；ERP Agent Copilot 单个仓库 246 次提交。
 - 唯一的截图来自 `LangGraph-DeepResearch` 仓库的 `app.png`，裁掉了浏览器滚动条。
@@ -55,7 +55,7 @@ gh api repos/jubai123/<repo> --jq '{language, pushed_at, topics}'
 2. **身份**：页面没有写学校、专业和年级，避免推断错误。想加就在「关于」段落里补一句。
 3. **头衔**：现在写的是「AI 应用工程」。如果求职方向变了，改 hero 的 eyebrow 和 `<title>`。
 4. **域名**：`<link rel="canonical">` 与 JSON-LD 里写的是 `https://jubai123.github.io/`，换成实际域名。
-5. **更新日期**：页脚写的是 2026 年 11 月 25 日，改数据时一起改。
+5. **更新日期**：页脚写的是 2026 年 12 月 2 日，改数据时一起改。
 
 ## 改内容
 
